@@ -2,7 +2,9 @@
 
 <!-- city-template: the 4dcitygml template for a new city. Replace every <...> with your city's values. -->
 
-Building data (CityGML) for <City Name>, collaboratively maintained via pull requests.
+Building data (CityGML) for <City Name>, collaboratively maintained: contributors send
+proposals as issues with the editing tools, and the city's people take them in as pull
+requests.
 
 ## Initializing a new city repository (delete this section when done)
 
@@ -11,7 +13,9 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
    they reach your city with the template's releases.
 2. Copy `4dcitygml.json.example` to `4dcitygml.json` and fill every `<...>`
    placeholder (`id`, `name`, `repo`, `country`, `lang`, `crs`,
-   `building_id`, `data_dirs`, `attribution`, `license`, `min_hub`). Keep
+   `building_id`, `data_dirs`, `attribution`, `license`, `min_hub`). `proposal_reviewers`
+   is how many of the city's people give their OK before a proposal is published
+   (the example asks 1; the proposer's own OK never counts). Keep
    `"dialect": "plateau"` for PLATEAU / i-UR data and delete that line for plain
    CityGML. Keep `tools` as the template sets it.
 3. Copy `theme.json.example` to `theme.json` and adjust the tokens.
@@ -25,9 +29,9 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
    (Exchange Contract A11). Residents install the editing tools with the one-line
    command in the *Get started* bullet below; the tools' version comes from
    `4dcitygml/tools` releases. `min_hub` in `4dcitygml.json` names the oldest
-   editing-tools release the city accepts (hub-v2.0.0 or later): an
-   older hub can still view the city but cannot send proposals, and it
-   offers the update. The folder `.github/practice/` serves the
+   editing-tools release the city accepts (hub-v3.0.0 or later, the first that
+   sends a proposal as an issue): an older hub can still view the city but
+   cannot send proposals, and it offers the update. The folder `.github/practice/` serves the
    `sample-*-station` practice repositories only; leave it as it is (nothing in
    it runs).
 7. `tools` in `4dcitygml.json` pins the shared CI logic: the commit a published
@@ -44,23 +48,31 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
    maintainers team, e.g. `* @<org>/maintainers` (an organization cannot be
    a code owner, but a team can; the team must be visible and have write
    access). Keeping the file team-based means people join and leave the
-   review role by changing team membership — the file itself never changes.
+   role by changing team membership — the file itself never changes. The ruleset
+   does not ask for Code Owner review (step 10); the file names who is asked to look
+   at a change.
+   One of the city's people gives a proposal the OK (`proposal_reviewers` in
+   `4dcitygml.json`: 1 in the example). The proposer's own OK never counts, so a
+   city whose own people propose needs at least two people who may write.
 9. Replace `<City Name>` in this README, delete the template comment at the
    top of it, and add `logo.png` (optional).
 10. On GitHub, protect the default branch with a ruleset that allows changes only
-    through pull requests and has an empty bypass list, administrators included:
-    required checks
-    `analyze` and `ci-report`, the city's required approval count with review
-    from Code Owners, dismiss stale
-    approvals on push, approval of the most recent reviewable push,
-    conversation resolution, no force-push or deletion. Allow the merge
-    method `merge` (city-data PRs keep one commit per building; do not
-    restrict merging to squash). Under Settings → General → Pull Requests, turn on
-    "Always suggest updating pull request branches", so a proposal that main has
-    moved past shows GitHub's out-of-date notice and its Update branch button; do
-    not require branches to be up to date before merging. Set Actions to require
-    approval for first-time contributors. See `docs/pr-operations.md` §2–§3 for the
-    seats (owner, maintainers, operators) these settings assume.
+    through pull requests: required checks `analyze` and `ci-report`, required
+    approvals 0 and review from Code Owners off (the city's OK is given on the
+    proposal's issue, not on the pull request), conversation resolution, no
+    force-push or deletion, no requirement that a branch be up to date. Allow the
+    merge methods merge and squash: a proposal is merged with a merge commit, so its
+    commit stands in main unchanged, and city-data PRs keep one commit per building.
+    Under Settings → General → Pull Requests, turn on "Allow merge commits" and
+    "Allow auto-merge" (GitHub merges a proposal's pull request by itself once its
+    check is green), turn "Automatically delete head branches" on, and leave "Always
+    suggest updating pull request branches" OFF (an update would put a merge commit
+    on the published copy, and its head would no longer be the commit that was
+    judged); let only collaborators create pull requests. Keep Issues on: proposals
+    arrive there. In the organisation, allow repository administrators to delete
+    issues (Member privileges). See `docs/pr-operations.md` §2–§3 for the seats
+    (owner, maintainers, operators) these settings assume, and the
+    [operator handbook](docs/operator-handbook.md) §11 for taking in proposals.
 11. For every production city repository, set the Actions repository variable
     `CITYGML_STRICT_GATE` to `1` (Settings → Secrets and variables → Actions →
     Variables). Requiring `analyze` alone does not make individual inspection
@@ -70,14 +82,13 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
     and workflow run URLs, then close the test PR without merging it. If the
     job succeeds despite an inspection failure, do not start operation.
 12. Require `ci-report` alongside `analyze`, with **GitHub Actions** as the expected
-    source, and set `CITYGML_STRICT_GATE=1`. Reviewers use the same CI report and
-    standard GitHub Approve. Configure the required approval count for the city's
-    current arrangement; it may change over time. See [review settings](docs/review-settings.md).
+    source, and set `CITYGML_STRICT_GATE=1`. A proposal's pull request has one
+    check and nobody approves it; the city's people give their OK on the
+    proposal's issue, with the hub's screen. See [review settings](docs/review-settings.md).
     Remove the unpublished prototype's `operator-explanation` required check and
     workflows when migrating; there is no separate operator confirmation stage.
     This template pins an immutable tools commit for CI (`tools` in `4dcitygml.json`); clients are not pinned by cities.
-    City settings and GitHub acceptance tests are still required before rollout. Test report failure and staleness, and the required approval count on GitHub.
-
+    City settings and GitHub acceptance tests are still required before rollout.
 
 - **Get started (residents / contributors):** open a terminal (how:
   [Getting started, section 1](docs/getting-started.md#1-quick-start-one-command)) and paste one line.
@@ -90,8 +101,9 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
   & ([scriptblock]::Create((irm https://raw.githubusercontent.com/4dcitygml/tools/install-v1/install/citygml.ps1))) <owner>/<code>-<cityname>
   ```
   The shared editing tools are downloaded from `4dcitygml/tools`, verified, and
-  connect to this city; you do not need to clone the repository (the tools create
-  your own copy). How to open them next time, with or without a desktop icon:
+  connect to this city; you do not need to clone the repository or fork it (the
+  tools import the data and send your proposal to the city as an issue; pull
+  requests here are opened by the city's people). How to open them next time, with or without a desktop icon:
   [Getting started, section 7](docs/getting-started.md#7-next-time).
   Step by step, including working with Git directly: [Getting started](docs/getting-started.md).
 - **Data source & license:** see `4dcitygml.json` (`attribution` / `license`).
@@ -115,7 +127,8 @@ Building data (CityGML) for <City Name>, collaboratively maintained via pull req
   would break the "no XSS by construction" design shared with themes.
 
 For city staff: [the processing flow](docs/processing-flow.md)
-covers setup, proposals, automated checks, approval, corrections, and releases.
+covers setup, proposals, automated checks, the city's OK, corrections, and releases;
+taking in proposals is in the [operator handbook](docs/operator-handbook.md), section 11.
 
 ## Viewing the data in a standalone viewer
 
