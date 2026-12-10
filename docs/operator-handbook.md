@@ -6,14 +6,14 @@
 - For: members of the city's `operators` team — a contractor, or 4dcitygml
   while it acts as operator
 - Contract: [Pull request operations](pr-operations.md) · The city's side:
-  [Guide for the city's people](approver-guide.md) · Bulk submissions:
+  [Guide for the city's staff](approver-guide.md) · Bulk submissions:
   [provenance, verification, and merge policy](https://github.com/4dcitygml/tools/blob/main/docs/bulk-submission-provenance.md)
 
 The documents of this repository are maintained in English only; residents meet their own language in the editing tools and in the texts CI posts. The one exception is the data contribution policy, the consent text the pull request templates link: it has Japanese and German translations, and the English text governs.
 
 This handbook covers taking in proposals (§11), preparing the city's own pull requests,
 handling questions, releases and tool maintenance. These operational responsibilities do
-not define a separate approval stage. A person who is one of the city's people may also
+not define a separate approval stage. A person who is one of the city's staff may also
 give the OK on proposals (§11); the OK is given on the proposal's issue, not on a pull
 request. One person may combine operational and city responsibilities in one account.
 
@@ -21,7 +21,7 @@ request. One person may combine operational and city responsibilities in one acc
 
 A contributor's proposal arrives as an issue and is published by the intake
 (§11), whose commit already satisfies the rules below. Use this section for a
-pull request the city's people make by hand (the city's own changes).
+pull request the city's staff make by hand (the city's own changes).
 
 ### 1.1 Before starting
 
@@ -52,8 +52,8 @@ are touched.
 
 Use GitHub Draft while the pull request is still being prepared; CI also runs on
 Drafts. Mark it Ready when the work is done. No operator confirmation
-automatically changes the PR stage. Nobody approves a pull request: it merges when its
-required checks are green.
+automatically changes the PR stage. Nobody approves a pull request: it can be merged once
+its required checks are green.
 
 ### 1.3 PR body
 
@@ -125,8 +125,9 @@ room (65,535 characters) is not enough; the full texts stay in the analysis run'
 (kept for three days). CI writes no comment on a pull request: the conversation is locked
 and the bot cannot write there. `ci-report` is judged in one place
 (`check_review_report.verify`): the poster calls it right after it published a report,
-and `review-report.yml` on every PR update, push to `main` and manual run. Its title
-says the verdict in the city's language and its summary ends with the reason:
+and `review-report.yml` after the analysis of a proposal's pull request, on a push to
+`main` and by hand. Its title says the verdict in the city's language and its summary ends
+with the reason:
 `current` (the report is the current one; the check is green when its state is pass,
 red for fix or system), `report-pending` (no report for the latest analysis yet),
 `report-stale` (the PR changed after the report), `workflow-change` (a `.github/`
@@ -150,7 +151,7 @@ second time and gets no report and no comment: the checks ran on the proposal's 
 the run on the issue judged and passed (green), or not (red, with the reason in the check's
 summary). `analyze` is skipped for it, which a required check counts as passed.
 
-How many of the city's people give their OK to a proposal is the city's own number
+How many of the city's staff give their OK to a proposal is the city's own number
 (`proposal_reviewers` in `4dcitygml.json`); [review settings](review-settings.md)
 describe it.
 
@@ -159,10 +160,13 @@ describe it.
 The ruleset requires `analyze` and `ci-report` from GitHub Actions, resolved conversations,
 and any additional conditions set by the city; it asks no approving review.
 
-A proposal's pull request is merged by GitHub by itself (auto-merge) with a merge
-commit, as soon as its check is green, so the commit the city's people looked at stands
-in main unchanged, with the proposer as its author; a squash or a rebase would give it a
-new id. Nobody presses merge.
+A proposal's pull request is merged by one of the city's staff: once its check has
+passed, the proposal is on the hub's page "Final look", where that person presses "Take it
+in". It is merged with a merge commit that names those who looked, so the commit the city's
+staff looked at stands in main unchanged, with the proposer as its author; a squash or a
+rebase would give it a new id. GitHub merges nothing by itself, and nobody uses auto-merge.
+A copy that conflicts with newer data is closed from the final look and the proposer sends
+again; a copy that does not conflict is merged even when other changes came in meanwhile.
 
 A pull request the city opened by hand is held by its checks alone. Its person
 chooses the merge method:
@@ -333,8 +337,7 @@ the content:
 ```
 
 This is GitHub's own model, not a local rule: `workflow_run` workflows run only
-from the default branch and `pull_request_target` runs in the base repository's
-default-branch context ([events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)),
+from the default branch ([events that trigger workflows](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)),
 the two-workflow split with artifacts treated as untrusted input is the pattern
 GitHub Security Lab recommends for pull requests from forks
 ([preventing pwn requests](https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/)),
@@ -419,7 +422,7 @@ new-year edition".
 [ ] CI breakage handled separately from data failures
 [ ] Next action or a close reason written on long-stalled PRs
 [ ] No conflicting PRs on the same mesh
-[ ] A digest of the open proposals sent to the city's people, if it prefers digests
+[ ] A digest of the open proposals sent to the city's staff, if it prefers digests
 ```
 
 ### Monthly / before scheduled releases
@@ -444,16 +447,24 @@ withdraws.
 
 A contributor does not open a pull request here. The editing tools send a proposal as an
 issue that carries the proposer's own commit ([Exchange Contract A12](https://github.com/4dcitygml/tools/blob/main/docs/exchange-contract.md)).
-A workflow run judges it on the issue and writes its result there (§11.4); the city's people
-look at it on the hub's screen and give their OK or hand it back there, and with the number
-of OKs the city asks the tool publishes it as a pull request from the city's own branch
-`intake/<issue>-<commit>`, the fair copy of what was settled on the issue. Nobody approves
-that pull request and nobody presses merge: its one check is that its head is the commit the
-run passed, and GitHub merges it by itself (§4). If its checks did not finish, or it was
-handed back, it is not run again: the proposer sends it again as a new proposal.
+A proposal goes through two stages, each ended by one of the city's staff on the hub's
+screen. First, a workflow run judges it on the issue and writes its result there (§11.4);
+this counts as the first look, and a result other than success is answered to the proposer
+by machine, who sends again: the city's staff do not handle such cases one by one. Then the
+city's staff look at it, each on their own page of the screen ("Waiting for person n"), and
+give their OK or hand it back there; the last of the OKs the city asks publishes it as a pull
+request from the city's own branch `intake/<issue>-<commit>`, the fair copy of what was
+settled on the issue. Nobody approves that pull request: its one check is that its head is
+the commit the run passed. Second, once that check has passed, the proposal is on the page
+"Final look", where one of the city's staff presses "Take it in" (§4). If its checks did not
+finish, or it was handed back, it is not run again: the proposer sends it again as a new
+proposal. Rare leftovers (a copy whose check failed, a copy left open, a copy closed while its
+issue stays open) are tidied with the screen's maintenance button. The screen's view-only
+record of automatic checks (newest first, open and closed, with filter and sort) is for
+looking across cases now and then; it is not daily work.
 
-**The city's people work through the tools.** What the intake, the hub and the other tools of
-the city's people do is what this handbook describes, and what can go wrong by mistake
+**The city's staff work through the tools.** What the intake, the hub and the other tools of
+the city's staff do is what this handbook describes, and what can go wrong by mistake
 inside them is what it guards against. Daily work (looking at proposals, giving the OK,
 returning, deleting, the city's own pull requests) belongs to the tools, not to
 GitHub's pages by hand: a comment, an edit or a re-run made by hand there is not part of the
@@ -461,11 +472,11 @@ flow, and the flow does not answer for it. Only setting a repository up (§11.6,
 steps, the rulesets) stays with this handbook. History is never rewritten: a proposal that
 should not have been taken in is taken out of today's data by a commit of the city's own.
 
-### 11.1 Contributors and the city's people
+### 11.1 Contributors and the city's staff
 
 - A **contributor** is someone whose commit the city has taken in. It needs no permission
   and no fork; GitHub shows such an account as `CONTRIBUTOR`.
-- The **city's people** are the collaborators and members who may write to this repository
+- The **city's staff** are the collaborators and members who may write to this repository
   (`COLLABORATOR`, `MEMBER`, `OWNER`). Only they give an OK, hand back and open pull
   requests. The city says how many OKs a proposal needs (`proposal_reviewers` in
   `4dcitygml.json`: 1 in the example). The proposer's OK never counts, so a city whose own
@@ -515,10 +526,11 @@ proposer proposes again; a run that could not finish judging closes nothing. A t
 that fails for a moment is tried again inside the step, at most three times; when the tries
 are used up the run says so and the proposal waits.
 
-When a pull request is opened, whoever opened it, `intake.yml` locks its conversation to the
-city's people: the pull request is the city's fair copy and nothing is written in it. A
+When a pull request is opened or changes, whoever opened it, `intake.yml` locks its
+conversation to the city's staff, as soon as its analysis starts: the pull request is the
+city's fair copy and nothing is written in it. A
 proposer cannot change a published proposal, for its branch is the city's, and neither can
-the city's people on that branch: a commit added to it is no longer the commit the run
+the city's staff on that branch: a commit added to it is no longer the commit the run
 judged, and the pull request's check turns red. A proposal that needs a change is proposed
 again; a change the city wants after the merge is the city's own change.
 A pull request the city opens by hand keeps the analysis of §3 and is held by its checks alone.
@@ -539,6 +551,6 @@ branches and tags, not out of GitHub.
 [ ] Pull requests: only collaborators may create them (Settings → General → Pull Requests)
 [ ] Issues on: proposals arrive there
 [ ] Organisation: repository administrators may delete issues (Member privileges)
-[ ] The ruleset and settings as README step 10 describes them: approvals 0, Code Owner review off, merge commits allowed, auto-merge on, update branch off, delete head branches on
+[ ] The ruleset and settings as README step 10 describes them: approvals 0, Code Owner review off, merge commits allowed, update branch off, delete head branches on
 [ ] At least two people who may write
 ```

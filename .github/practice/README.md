@@ -49,8 +49,6 @@ A practice city carries every file of the template byte for byte, this folder an
 `.example` files included. It differs only as `allowed-differences.json` in this folder lists,
 which the tools test that compares the city copies reads:
 
-- template only (not carried): `.github/dependabot.yml`; action updates reach the city through
-  the template sync;
 - replaced: `README.md`, `LICENSE`, `NOTICE` (the practice data's licensing), and
   `.github/PULL_REQUEST_TEMPLATE.md` (the template's file for the city's `lang`,
   `.github/PULL_REQUEST_TEMPLATE/<lang>.md`, or the English default);
