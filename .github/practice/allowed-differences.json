@@ -17,9 +17,7 @@
     "docs/<lang>/getting-started.md"
   ],
   "added_data": "every data_dirs entry of 4dcitygml.json, and provenance/",
-  "template_only": {
-    ".github/dependabot.yml": "action updates run in the template only; they reach the cities through the template sync"
-  },
+  "template_only": {},
   "activated": {
     ".github/workflows/manual-reset.yml": ".github/practice/manual-reset.yml"
   }

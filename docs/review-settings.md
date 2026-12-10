@@ -14,8 +14,9 @@ a city whose own people propose needs at least two people who may write.
 
 The ruleset of the default branch asks the checks `analyze` and `ci-report` and no
 approving review: required approvals 0, review from Code Owners off, no requirement that a
-branch be up to date. Merge commits and auto-merge are allowed so that GitHub merges a
-proposal's pull request by itself; "Always suggest updating pull request branches" is OFF.
+branch be up to date. Merge commits are allowed, for one of the city's staff takes a
+proposal in from the hub's final look with a merge commit; auto-merge is not needed, as
+GitHub merges nothing by itself. "Always suggest updating pull request branches" is OFF.
 The full list is in [README step 10](../README.md). A pull request the city opens by hand
 is held by its checks alone.
 

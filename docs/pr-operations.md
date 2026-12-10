@@ -16,7 +16,7 @@ document:
 | You are | Read |
 |---|---|
 | A resident or staff member sending a proposal with the editing tools | [Getting started](getting-started.md) — the tools send it as an issue that satisfies this contract |
-| One of the city's people (a member of the `maintainers` team) | [Guide for the city's people](approver-guide.md) — one page |
+| One of the city's staff (a member of the `maintainers` team) | [Guide for the city's staff](approver-guide.md) — one page |
 | A member of the `operators` team (a contractor, or 4dcitygml as operator) | [Operator handbook](operator-handbook.md) |
 | The machine account submitting tool-generated changes | [Bulk submissions: provenance, verification, and merge policy](https://github.com/4dcitygml/tools/blob/main/docs/bulk-submission-provenance.md) |
 
@@ -40,13 +40,14 @@ document:
    **bulk submissions**, regardless of count: a provenance manifest, accepted
    by reproduction. Changes checked and entered by hand are ordinary PRs, read
    in full.
-8. **The city decides.** A proposal is looked at by the city's people, who give
+8. **The city decides.** A proposal is looked at by the city's staff, who give
    their OK or hand it back on the hub's screen; with the number of OKs the city
    asks, the tool publishes it as a locked pull request, the city's fair copy, and
-   GitHub merges it by itself. Nobody approves or merges a pull request by hand.
+   one of the city's staff takes it in from the screen's final look once its check
+   has passed. Nobody approves a pull request, and GitHub merges nothing by itself.
    Operators check generated reports; they hold no authority to decide a proposal.
 9. A PR where even one building or commit fails a blocking check is not
-   partially merged. Blocking failures surface in CI before the city's people look at a proposal,
+   partially merged. Blocking failures surface in CI before the city's staff look at a proposal,
    so a building that "fails" at that time is a mis-scoped PR, not a case for a split.
 10. main may contain work in progress. Regular users are pointed to the
     latest stable release. The official edition is *an output of merged
@@ -62,19 +63,19 @@ repo-language PR title does appear in the practice history. A maintainer returns
 its baseline with a manual reset pull request; the history stays.)
 
 ```text
-Issue / official source / resident's proposal (an issue: the checks run there, the city's people give their OK on the hub's screen, the number the city asks, then the tool publishes it)
+Issue / official source / resident's proposal (an issue: the checks run there, the city's staff give their OK on the hub's screen, the number the city asks, then the tool publishes it)
   → PR with changes and evidence; for a proposal it is the locked fair copy and has one check;
     a PR the city opens by hand (Draft is optional while work is in progress) is analysed
   → automated checks (13 rows) on a PR the city opened by hand
   → CI writes the shared report and what to put right into the PR's `ci-report` check, not into comments
-  → GitHub merges it by itself with a merge commit once the required checks are green
+  → once the required checks are green, it is merged with a merge commit (a proposal: by "Take it in" on the hub's final look)
   → Pages / history index update
   → stable release after the release gate passes → the city adopts it as official
 ```
 
 ## 2. Seats
 
-Who gives the OK is configurable by the city. One of the city's people can be a city
+Who gives the OK is configurable by the city. One of the city's staff can be a city
 employee, a contractor, or someone covering several responsibilities. There is no
 required operator-only Comment confirmation or fixed order, and nobody approves on a
 pull request.
@@ -82,9 +83,9 @@ pull request.
 | Role | Responsibility |
 |---|---|
 | Proposer | Sends the change and evidence as an issue; their OK never counts, and a published proposal is the city's to correct |
-| The city's people | Look at a proposal on the hub's screen and give their OK or hand it back with the reasons the screen offers; the OK that completes the number the city asks publishes it |
+| The city's staff | Look at a proposal on the hub's screen and give their OK or hand it back with the reasons the screen offers; the OK that completes the number the city asks publishes it |
 | Repository administrator | Manages permissions, `proposal_reviewers` and other repository rules |
-| Operations staff | Maintains tools, handles questions, prepares releases and the city's own pull requests; may also be one of the city's people |
+| Operations staff | Maintains tools, handles questions, prepares releases and the city's own pull requests; may also be one of the city's staff |
 | Tool provider | Publishes shared tools and proposes tooling updates |
 
 The city may change the number of OKs it asks (`proposal_reviewers`) whenever its

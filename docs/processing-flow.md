@@ -3,10 +3,11 @@
 
 # Processing flow for city staff: from proposal to the official release
 
-**The city's people look at a proposal on the hub's screen, with the shared CI report and the
+**The city's staff look at a proposal on the hub's screen, with the shared CI report and the
 comparison views, and give their OK or hand it back there.** Contractors, city staff and their
 superiors use the same mechanism. There is no operator-only confirmation button, no approval on
-GitHub's pages and no fixed two-stage procedure.
+GitHub's pages. A proposal goes through two stages, each ended by one of the city's staff on
+the hub's screen: the OKs on its issue, then the final look that takes it in.
 
 A proposal is checked once, on its issue, by the pinned tools; the pull request the city opens
 for it is the fair copy of what was settled there and has one check. A pull request the city opens
@@ -24,10 +25,10 @@ over a check or rewrite the report by hand.
 | Role | Responsibility |
 |---|---|
 | Proposer | Sends the change and its evidence as a proposal (an issue) and talks with the city there. Their own OK never counts, and they cannot change a published proposal |
-| The city's people | Those who may write to the repository. They look at a proposal on the hub's screen and give their OK or hand it back; with the number of OKs the city asks (`proposal_reviewers`) the tool publishes it as a pull request. The proposer's own OK never counts, so a city whose own people propose needs at least two |
+| The city's staff | Those who may write to the repository. They look at a proposal on the hub's screen and give their OK or hand it back; with the number of OKs the city asks (`proposal_reviewers`) the tool publishes it as a pull request. The proposer's own OK never counts, so a city whose own people propose needs at least two |
 | CI | Runs the machine checks and generates the shared report |
 | Repository administrator | Manages permissions, `proposal_reviewers` and the protection settings |
-| Operator | Maintains the tools, answers questions, prepares releases and the city's own pull requests. May also be one of the city's people |
+| Operator | Maintains the tools, answers questions, prepares releases and the city's own pull requests. May also be one of the city's staff |
 
 One account may both operate and give OKs. One account counts as one OK. Machines do not
 guarantee that the evidence is sufficient or that the data matches the real building; people
@@ -36,9 +37,9 @@ judge that.
 ## 2. Before operation starts: agreement, setup, handover
 
 Decide the target data, the source, the terms of use, the name under which it is published, the
-contact point, the city's people, the number of OKs a proposal needs and the handover
+contact point, the city's staff, the number of OKs a proposal needs and the handover
 conditions. Record the initial data and its provenance, and set up the settings of README
-step 10: required pull requests, required CI checks, auto-merge and so on.
+step 10: required pull requests, required CI checks, merge commits and so on.
 
 At setup, check not only the normal path but also that a failed check or a missing report blocks
 the merge. Use different people as proposer and as the one who gives the OK for the first test,
@@ -48,11 +49,11 @@ and do not take invalid test data in.
 
 ```mermaid
 flowchart TD
-    P[Proposer: sends the change and evidence as an issue] --> Q[CI on the issue: the checks. City's people: the OKs the city asks, on the hub's screen]
+    P[Proposer: sends the change and evidence as an issue] --> Q[CI on the issue: the checks. City's staff: the OKs the city asks, on the hub's screen]
     Q --> A[The tool publishes it as a locked PR from intake/...]
     A --> B[CI: one check, the head is the commit the issue's run passed]
     B --> D[GitHub: checks the required checks and other conditions]
-    D --> E[GitHub merges it by itself]
+    D --> E[City's staff: Take it in, on the hub's final look]
     E --> F[History and viewing pages are updated]
     F --> G[Release conditions checked, a stable release created]
     G --> H[City: decides whether to adopt it as the official release]
@@ -64,7 +65,7 @@ request. A published proposal is not corrected: a commit added to its branch is 
 the checks judged, and its check turns red; a proposal that needs a change is closed on its issue
 and proposed again, and a change the city wants after the merge is the city's own change. The
 city talks with the proposer on the proposal's issue; the pull request's conversation is locked to
-the city's people ([operator handbook](operator-handbook.md), section 11). On a pull request the
+the city's staff ([operator handbook](operator-handbook.md), section 11). On a pull request the
 city opened by hand, a failed check is put right with a commit on its branch, and the checks and
 the report run again by themselves; it is held by its checks alone.
 
@@ -88,12 +89,14 @@ The ruleset itself asks no approving review and no Code Owner review.
 
 | Condition | What it checks |
 |---|---|
-| `analyze` | Machine checks of data format, scope, references, geometry and so on. In operation, `CITYGML_STRICT_GATE=1` is required. Advisory rows (plausibility, minimal diff, topology, 3D view) are shown as warnings and do not block; the city's people read them and judge. For a proposal's pull request it is skipped, which a required check counts as passed |
+| `analyze` | Machine checks of data format, scope, references, geometry and so on. In operation, `CITYGML_STRICT_GATE=1` is required. Advisory rows (plausibility, minimal diff, topology, 3D view) are shown as warnings and do not block; the city's staff read them and judge. For a proposal's pull request it is skipped, which a required check counts as passed |
 | `ci-report` | Green: for a proposal's pull request, its head is the commit the issue's run judged and passed; for a pull request the city opened by hand, a report exists for the latest analysis and it passes. Red, with the reason in the check's title: a fix is needed, a system failure, a workflow change waiting for the maintainer's review, or the report is not current yet |
 
 GitHub also checks resolved conversations and other conditions the city has set; the pull request
-page shows which are still open. When they are met, GitHub merges a proposal's pull request by
-itself. Automatic processing is asynchronous, so check the latest results.
+page shows which are still open. When they are met, a proposal is on the hub's page "Final look",
+where one of the city's staff presses "Take it in"; GitHub merges nothing by itself. A copy that
+conflicts with newer data is closed there and the proposer sends again. Automatic processing is
+asynchronous, so check the latest results.
 
 ## 6. After the merge: history, stable release, official release
 
@@ -102,8 +105,8 @@ stages.**
 
 | Stage | What changes | What to check |
 |---|---|---|
-| OK | The city's people's decision is recorded on the proposal's issue; the number the city asks publishes it | The data is not taken in yet |
-| Merge | GitHub merges the pull request by itself; the change enters `main` and stays in the per-building history | The required checks are complete |
+| OK | The decision of the city's staff is recorded on the proposal's issue; the number the city asks publishes it | The data is not taken in yet |
+| Merge | One of the city's staff takes the pull request in on the hub's final look; the merge commit names those who looked; the change enters `main` and stays in the per-building history | The required checks are complete |
 | Viewing and history update | The merge starts the update of the history index and the viewing pages | The operator checks that it succeeded; it does not necessarily finish with the merge |
 | Stable release (Release) | The data of a chosen commit is released as a version for users | The operator checks the scope, sources, open items, check results and that the release matches the commit |
 | Adoption as the official release | The city adopts that output as its official release | Record the adopted version, the date and where it was published |
@@ -124,9 +127,11 @@ reason recorded.
 
 ## 7. Continued operation and handover
 
-The hub distinguishes waiting for the proposer's fix, automatic processing, processing failure,
-waiting for the latest version to be merged in, and waiting for the city's OK. The operator decides the next step for what
-has been stuck for long. When one of the city's people is away, the work passes to another. A successful check never
+The hub shows each proposal on its page: waiting for person 1, person 2 and so on, then the final
+look. Rare leftovers (a copy whose check failed, a copy left open, a copy closed while its issue
+stays open) are tidied with the screen's maintenance button; its view-only record of automatic
+checks is for looking across cases now and then. The operator decides the next step for what has been stuck
+for long. When one of the city's staff is away, the work passes to another. A successful check never
 replaces the city's OK.
 
 The city's administrator updates team membership and permissions when people change posts or a
@@ -134,7 +139,7 @@ contract ends. When the contractor changes, the city still decides who gives the
 and everyone still reads the same report.
 
 For the detailed contract, see [PR operations](pr-operations.md); for the staff's actions, the
-[guide for the city's people](approver-guide.md); for checking the automatic report, the city's own pull requests and releasing, the
+[guide for the city's staff](approver-guide.md); for checking the automatic report, the city's own pull requests and releasing, the
 [operator handbook](operator-handbook.md).
 
 ## Proposals for rebuilds, splits and merges
@@ -151,7 +156,7 @@ date of the city's OK.
 
 The automatic report also carries the old-to-new mapping and the evidence. CI guarantees that the
 record and the data are consistent. Whether this is really one rebuild, split or merge, and whether
-the evidence is sufficient, the city's people judge from the same report and the comparison views. A
+the evidence is sufficient, the city's staff judge from the same report and the comparison views. A
 mapping without clear evidence is not settled by the number of IDs alone.
 
 CI runs these checks with the tools release the city pins. The editing tools have no input for
