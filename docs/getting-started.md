@@ -8,9 +8,9 @@ your computer, starting the shared editing tools, connecting them to your GitHub
 account, and sending your first proposal. It takes about
 15 minutes the first time. Nothing here changes the city data directly: every edit
 becomes a proposal that is checked automatically and looked at by the city's
-people.
+staff.
 
-After you send: the automated checks run on your proposal's issue and the city's people look at it there; you
+After you send: the automated checks run on your proposal's issue and the city's staff look at it there; you
 only need to act if someone asks you something on the issue, or if it is handed back,
 when you send it again as a new proposal. For the rules that proposals must follow, see the [pull request operations guide](pr-operations.md)
 and the [source recording rules](provenance-rules.md). For what may be contributed,
@@ -34,7 +34,7 @@ whole installation; it is the same on every computer and never gets stale.
   If macOS offers to install the *command line developer tools*, accept and run the
   line again afterwards. If it asks whether the terminal may access your Documents
   folder, allow it.
-- **Windows**: open *PowerShell* (Start → "PowerShell"), paste the README's line, press
+- **Windows**: open *Command Prompt* or *PowerShell* (Start → "cmd" or "PowerShell"), paste the README's line, press
   Enter. Git and Python travel inside the download; nothing else is installed.
 
 What happens, in order:
@@ -46,8 +46,8 @@ What happens, in order:
    copy of the launcher script stays in `~/Documents/citygml-tools/`.
 3. The hub opens in your browser, already connected to this city. Keep the terminal
    window open while you work; closing it stops the tools.
-4. After the setup below, the hub offers a **desktop icon** for this city; placing it
-   is up to you. How to open the tools next time, with or without the icon:
+4. The hub registers this city's app by itself: in *Applications* on macOS, in the
+   Start menu on Windows. How to open the tools next time:
    [Next time](#7-next-time).
 
 This repository contains data, documents and settings only. Every program that runs
@@ -118,9 +118,10 @@ In the Attribute Editor:
    description in the repository's working language. The hub lists it under
    *My proposals*.
 
-The city's people look at the proposal; with the number of OKs the city asks, it is
-published as the city's pull request (the hub calls it the published copy), which GitHub
-merges by itself (the checks ran on the issue and are not run again). The proposal's page
+The city's staff look at the proposal; with the number of OKs the city asks, it is
+published as the city's pull request (the hub calls it the published copy), which one of
+the city's staff takes in once its check has passed (the checks ran on the issue and are
+not run again). The proposal's page
 (its GitHub issue) is where you and the city talk. Once it is published
 you cannot change it: if something has to be put right, the city corrects it, or you send
 a new proposal. Your commit is taken in as it is, so your name in the history is your
@@ -128,12 +129,13 @@ GitHub account.
 
 ## 7. Next time
 
-Double-click the desktop icon, if you placed one. Without an icon, open the terminal
+Open this city's app: the hub registers it in *Applications* on macOS and in the Start
+menu on Windows. Otherwise, open the terminal
 as in [Quick start](#1-quick-start-one-command) and run the same one-line command again
 (it is safe to repeat), or the launcher script that stays on your computer:
 
 - macOS (Terminal): `~/Documents/citygml-tools/citygml.sh <owner>/<repo>`
-- Windows (PowerShell): `powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Documents\citygml-tools\citygml.ps1" <owner>/<repo>`
+- Windows (Command Prompt or PowerShell): `powershell -NoProfile -ExecutionPolicy Bypass -File "<Documents>\citygml-tools\citygml.ps1" <owner>/<repo>`
 
 The hub's terminal window and its last setup screen show this command for the city.
 Setup is skipped, and the hub opens directly. The hub
@@ -173,7 +175,7 @@ on a real city.
 | What | Where |
 |---|---|
 | The tools (one folder per version) and the launcher script | `~/Documents/citygml-tools/` |
-| The desktop icon | wherever you dragged it (it only points at the launcher script) |
+| This city's app | *Applications* on macOS, the Start menu on Windows (it only starts the launcher script) |
 | Your copy of the city data | `~/Documents/CityGML Data/` |
 | Accounts and settings | `~/.citygml/auth/` (one file per connected GitHub account), `~/.citygml_attr_editor.json` |
 
@@ -188,7 +190,7 @@ Everything the hub does is ordinary Git and GitHub, so you may skip the hub enti
 
 - **Commit by hand.** `git clone` this repository, edit the CityGML with any editor
   and commit. You cannot open a pull request here: pull requests are opened by the
-  city's people. A proposal is an issue that carries your own commit, written as the
+  city's staff. A proposal is an issue that carries your own commit, written as the
   [Exchange Contract](https://github.com/4dcitygml/tools/blob/main/docs/exchange-contract.md)
   says in A12; the editing tools write it for you. To tell the city something in words,
   open an issue without images.
